@@ -1,4 +1,3 @@
-
 * {
     margin: 0;
     padding: 0;
@@ -13,7 +12,19 @@ body {
     overflow-x: hidden;
 }
 
+/* آسمان پرستاره در پس‌زمینه؛ رنگ و ظاهر اصلی سایت حفظ شده است */
+#starry-sky {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+}
+
 .container {
+    position: relative;
+    z-index: 1;
     width: 90%;
     max-width: 650px;
     margin: 45px auto;
@@ -166,6 +177,12 @@ footer {
     }
 }
 
+/* قلب‌های شناور قبلی سایت */
+.hearts {
+    position: relative;
+    z-index: 2;
+}
+
 .hearts span {
     position: fixed;
     bottom: -30px;
@@ -192,5 +209,12 @@ footer {
 
     .message h2 {
         font-size: 18px;
+    }
+}
+
+/* رعایت تنظیم کاهش حرکت در دستگاه کاربر */
+@media (prefers-reduced-motion: reduce) {
+    .hearts span {
+        animation-duration: 14s;
     }
 }
