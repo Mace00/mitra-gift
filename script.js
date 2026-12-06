@@ -1,205 +1,191 @@
-// ------------------------------
-// هدیه قبلی سایت؛ رفتار آن حفظ شده
-// ------------------------------
 
-let opened = false;
+/* =========================
+   آسمان پرستاره
+========================= */
 
-function openGift() {
-    if (opened) return;
-
-    opened = true;
-
-    const lid = document.querySelector(".gift-lid");
-    const gift = document.querySelector(".gift");
-    const message = document.getElementById("message");
-    const hint = document.getElementById("hint");
-
-    lid.style.transform = "translateY(-90px) rotate(-20deg)";
-    gift.style.transform = "scale(0.8)";
-
-    hint.textContent = "یک سورپرایز برای تو... ❤️";
-
-    setTimeout(() => {
-        message.classList.add("show");
-        message.scrollIntoView({
-            behavior: "smooth",
-            block: "center"
-        });
-
-        hint.textContent = "امیدواریم دوستش داشته باشی! 🌷";
-    }, 900);
-}
-
-
-// ------------------------------
-// قلب‌های شناور قبلی سایت
-// ------------------------------
-
-function createHeart() {
-    const heart = document.createElement("span");
-    const symbols = ["❤️", "💕", "💗", "🌸", "💖"];
-
-    heart.textContent =
-        symbols[Math.floor(Math.random() * symbols.length)];
-
-    heart.style.left = Math.random() * 100 + "vw";
-    heart.style.animationDuration = (5 + Math.random() * 5) + "s";
-
-    document.getElementById("hearts").appendChild(heart);
-
-    setTimeout(() => {
-        heart.remove();
-    }, 10000);
-}
-
-setInterval(createHeart, 700);
-
-
-// ------------------------------
-// آسمان پرستاره جدید
-// ------------------------------
-
-const canvas = document.getElementById("starry-sky");
+const canvas = document.getElementById("starCanvas");
 const ctx = canvas.getContext("2d");
 
 let stars = [];
 let shootingStars = [];
-let lastShootingStar = 0;
-let animationFrameId = null;
-
-const reducedMotion = window.matchMedia(
-    "(prefers-reduced-motion: reduce)"
-).matches;
 
 function resizeCanvas() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const width = window.innerWidth;
-    const height = window.innerHeight;
 
-    canvas.width = Math.floor(width * dpr);
-    canvas.height = Math.floor(height * dpr);
-    canvas.style.width = width + "px";
-    canvas.style.height = height + "px";
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
+
+    canvas.style.width = window.innerWidth + "px";
+    canvas.style.height = window.innerHeight + "px";
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
+    createStars();
+}
+
+function createStars() {
     stars = [];
 
-    const starCount = Math.min(
-        180,
-        Math.floor((width * height) / 6500)
+    const amount = Math.floor(
+        (window.innerWidth * window.innerHeight) / 1800
     );
 
-    for (let i = 0; i < starCount; i++) {
+    for (let i = 0; i < amount; i++) {
         stars.push({
-            x: Math.random() * width,
-            y: Math.random() * height,
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
             radius: Math.random() * 1.5 + 0.3,
-            phase: Math.random() * Math.PI * 2,
-            speed: Math.random() * 0.012 + 0.003,
-            baseOpacity: Math.random() * 0.35 + 0.25
+            alpha: Math.random(),
+            speed: Math.random() * 0.02 + 0.005
         });
     }
 }
 
 function createShootingStar() {
-    const width = window.innerWidth;
-
     shootingStars.push({
-        x: Math.random() * width * 0.75 + width * 0.15,
-        y: Math.random() * window.innerHeight * 0.35,
-        length: Math.random() * 75 + 45,
-        speed: Math.random() * 3 + 4,
-        opacity: 1
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight * 0.5,
+        length: Math.random() * 100 + 50,
+        speed: Math.random() * 8 + 7,
+        life: 1
     });
 }
 
-function drawStars() {
-    for (const star of stars) {
-        star.phase += star.speed;
+function animateStars() {
+    ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
-        const twinkle =
-            0.55 + Math.abs(Math.sin(star.phase)) * 0.45;
+    // رسم ستاره‌ها
+    stars.forEach(star => {
+        star.alpha += star.speed;
 
-        const opacity = star.baseOpacity * twinkle;
+        if (star.alpha >= 1 || star.alpha <= 0.2) {
+            star.speed *= -1;
+        }
 
         ctx.beginPath();
-        ctx.arc(
-            star.x,
-            star.y,
-            star.radius,
-            0,
-            Math.PI * 2
-        );
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
 
-        ctx.fillStyle = `rgba(255, 255, 255, ${opacity})`;
-        ctx.shadowBlur = 7;
-        ctx.shadowColor = "rgba(255, 180, 220, 0.8)";
+        ctx.fillStyle = `rgba(255,255,255,${star.alpha})`;
+        ctx.shadowBlur = 8;
+        ctx.shadowColor = "#b8d7ff";
         ctx.fill();
-    }
+    });
 
     ctx.shadowBlur = 0;
-}
 
-function drawShootingStars() {
-    for (let i = shootingStars.length - 1; i >= 0; i--) {
-        const star = shootingStars[i];
+    // رسم شهاب‌ها
+    shootingStars.forEach((star, index) => {
+        ctx.beginPath();
 
         const gradient = ctx.createLinearGradient(
             star.x,
             star.y,
             star.x - star.length,
-            star.y - star.length * 0.65
+            star.y + star.length * 0.4
         );
 
-        gradient.addColorStop(0, `rgba(255,255,255,${star.opacity})`);
+        gradient.addColorStop(0, "rgba(255,255,255,0.9)");
         gradient.addColorStop(1, "rgba(255,255,255,0)");
 
-        ctx.beginPath();
         ctx.strokeStyle = gradient;
-        ctx.lineWidth = 1.7;
+        ctx.lineWidth = 2;
+
         ctx.moveTo(star.x, star.y);
         ctx.lineTo(
             star.x - star.length,
-            star.y - star.length * 0.65
+            star.y + star.length * 0.4
         );
+
         ctx.stroke();
 
-        star.x -= star.speed;
-        star.y += star.speed * 0.65;
-        star.opacity -= 0.012;
+        star.x += star.speed;
+        star.y += star.speed * 0.4;
+        star.life -= 0.015;
 
-        if (
-            star.opacity <= 0 ||
-            star.x < -star.length ||
-            star.y > window.innerHeight + star.length
-        ) {
-            shootingStars.splice(i, 1);
+        if (star.life <= 0) {
+            shootingStars.splice(index, 1);
         }
-    }
-}
+    });
 
-function animateSky(timestamp = 0) {
-    const width = window.innerWidth;
-    const height = window.innerHeight;
-
-    ctx.clearRect(0, 0, width, height);
-
-    drawStars();
-
-    if (!reducedMotion) {
-        drawShootingStars();
-
-        if (timestamp - lastShootingStar > 4200) {
-            createShootingStar();
-            lastShootingStar = timestamp;
-        }
-    }
-
-    animationFrameId = requestAnimationFrame(animateSky);
+    requestAnimationFrame(animateStars);
 }
 
 window.addEventListener("resize", resizeCanvas);
 
 resizeCanvas();
-animateSky();
+animateStars();
+
+// ایجاد شهاب هر چند ثانیه
+setInterval(() => {
+    if (Math.random() > 0.35) {
+        createShootingStar();
+    }
+}, 2200);
+
+
+/* =========================
+   باز کردن هدیه
+========================= */
+
+let giftOpened = false;
+
+function openGift() {
+    if (giftOpened) return;
+
+    giftOpened = true;
+
+    const gift = document.getElementById("gift");
+    const message = document.getElementById("message");
+    const hint = document.getElementById("hint");
+
+    gift.classList.add("open");
+
+    hint.textContent = "هدیه‌ات باز شد! ❤️";
+
+    setTimeout(() => {
+        message.classList.add("show");
+
+        message.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+        createHearts(20);
+    }, 850);
+}
+
+
+/* =========================
+   قلب‌های شناور
+========================= */
+
+function createHearts(amount = 1) {
+    const container = document.getElementById("hearts");
+
+    for (let i = 0; i < amount; i++) {
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+        heart.textContent = ["❤️", "💗", "💕", "💖"][
+            Math.floor(Math.random() * 4)
+        ];
+
+        heart.style.left = Math.random() * 100 + "%";
+        heart.style.animationDuration =
+            (Math.random() * 4 + 5) + "s";
+
+        heart.style.fontSize =
+            (Math.random() * 15 + 15) + "px";
+
+        container.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 9500);
+    }
+}
+
+// قلب‌های گاه‌به‌گاه در پس‌زمینه
+setInterval(() => {
+    createHearts(1);
+}, 1800);

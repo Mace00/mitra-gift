@@ -1,3 +1,4 @@
+
 * {
     margin: 0;
     padding: 0;
@@ -6,14 +7,16 @@
 
 body {
     min-height: 100vh;
-    font-family: Tahoma, sans-serif;
-    background: linear-gradient(135deg, #ffe0ec, #fff4f7, #fce1ef);
-    color: #77364f;
     overflow-x: hidden;
+    font-family: Tahoma, sans-serif;
+    color: #fff;
+    background:
+        radial-gradient(ellipse at bottom, #172b50 0%, #080d1b 65%, #030610 100%);
+    position: relative;
 }
 
-/* آسمان پرستاره در پس‌زمینه؛ رنگ و ظاهر اصلی سایت حفظ شده است */
-#starry-sky {
+/* آسمان */
+#starCanvas {
     position: fixed;
     inset: 0;
     width: 100%;
@@ -22,154 +25,133 @@ body {
     pointer-events: none;
 }
 
+/* محتوای اصلی */
 .container {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     width: 90%;
     max-width: 650px;
     margin: 45px auto;
-    text-align: center;
     padding: 30px 20px;
+    text-align: center;
 }
 
 .flower {
     font-size: 65px;
     margin-bottom: 15px;
+    filter: drop-shadow(0 0 12px rgba(255, 150, 210, 0.6));
 }
 
 h1 {
     font-size: 30px;
-    color: #c04479;
-    margin-bottom: 15px;
+    color: #ff9acb;
+    margin-bottom: 18px;
+    text-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
 }
 
 .subtitle {
-    font-size: 14px;
+    font-size: 17px;
+    color: #f5d9ec;
+    margin-bottom: 55px;
     line-height: 2;
 }
 
+/* جعبه هدیه */
 .gift-area {
-    margin: 65px auto 40px;
+    margin: 25px auto 55px;
 }
 
 .gift {
-    width: 150px;
-    height: 130px;
+    width: 200px;
+    height: 190px;
     margin: auto;
     position: relative;
     cursor: pointer;
-    transition: transform .3s;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.4));
 }
 
 .gift:hover {
-    transform: scale(1.08);
+    transform: scale(1.05);
 }
 
 .gift-box {
     position: absolute;
+    width: 185px;
+    height: 140px;
     bottom: 0;
-    width: 150px;
-    height: 100px;
-    background: #ed6095;
-    border-radius: 8px;
-    box-shadow: 0 12px 20px #b94c7950;
+    left: 7px;
+    background: #e94d91;
+    border-radius: 0 0 12px 12px;
+    overflow: hidden;
 }
 
 .ribbon {
     position: absolute;
-    left: 62px;
-    width: 26px;
+    width: 33px;
     height: 100%;
-    background: #ffe2a7;
+    background: #ffe0a6;
+    left: 76px;
 }
 
 .gift-lid {
     position: absolute;
-    top: 18px;
-    left: -8px;
-    width: 166px;
-    height: 28px;
-    background: #d9427c;
-    border-radius: 7px;
-    z-index: 2;
-    transition: transform .8s;
+    width: 207px;
+    height: 36px;
+    left: -3px;
+    top: 50px;
+    background: #d93680;
+    border-radius: 9px;
+    z-index: 3;
+    transform-origin: left bottom;
+    transition: transform 0.9s ease;
 }
 
 .bow {
     position: absolute;
-    top: -35px;
-    left: 48px;
-    font-size: 48px;
-    z-index: 3;
+    top: -8px;
+    left: 70px;
+    z-index: 4;
+    font-size: 58px;
+    transition: transform 0.9s ease;
+}
+
+.gift.open .gift-lid {
+    transform: translate(-45px, -85px) rotate(-35deg);
+}
+
+.gift.open .bow {
+    transform: translate(35px, -95px) rotate(30deg);
 }
 
 #hint {
-    margin-top: 30px;
-    font-size: 14px;
-    color: #a33c6c;
+    margin-top: 35px;
+    font-size: 17px;
+    color: #f7d8e9;
 }
 
+/* پیام هدیه */
 .message {
     display: none;
-    background: #ffffffd9;
-    border: 2px solid #f6bdd2;
-    border-radius: 25px;
-    padding: 30px 22px;
-    box-shadow: 0 10px 35px #c65b8c25;
-    animation: appear 1s ease;
+    margin: 35px auto;
+    padding: 30px 25px;
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 175, 215, 0.55);
+    border-radius: 22px;
+    box-shadow: 0 0 30px rgba(255, 100, 180, 0.15);
+    backdrop-filter: blur(9px);
+    animation: messageAppear 1s ease;
 }
 
 .message.show {
     display: block;
 }
 
-.message h2 {
-    font-size: 21px;
-    color: #c04479;
-    margin-bottom: 25px;
-}
-
-.message p {
-    font-size: 15px;
-    line-height: 2.5;
-    margin-bottom: 15px;
-}
-
-.big-heart {
-    font-size: 55px;
-    margin-bottom: 20px;
-}
-
-.final-message {
-    color: #c04479;
-    font-weight: bold;
-}
-
-.signature {
-    margin-top: 25px;
-    padding: 18px;
-    background: #ffe8f0;
-    border-radius: 15px;
-    font-size: 17px;
-    font-weight: bold;
-    color: #b33370;
-}
-
-.flowers {
-    font-size: 28px;
-    margin-top: 25px;
-}
-
-footer {
-    margin-top: 45px;
-    font-size: 12px;
-    color: #bd7091;
-}
-
-@keyframes appear {
+@keyframes messageAppear {
     from {
         opacity: 0;
-        transform: translateY(30px);
+        transform: translateY(25px);
     }
     to {
         opacity: 1;
@@ -177,30 +159,102 @@ footer {
     }
 }
 
-/* قلب‌های شناور قبلی سایت */
+.big-heart {
+    font-size: 55px;
+    margin-bottom: 15px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+}
+
+.message h2 {
+    color: #ff9acb;
+    margin-bottom: 25px;
+    font-size: 23px;
+}
+
+.message p {
+    color: #fff0f8;
+    font-size: 16px;
+    line-height: 2.4;
+    margin: 15px 0;
+}
+
+.final-message {
+    color: #ffb4d7 !important;
+    font-weight: bold;
+}
+
+.signature {
+    margin-top: 25px;
+    padding: 15px;
+    border-radius: 12px;
+    background: rgba(255, 120, 185, 0.15);
+    color: #ffc1df;
+    font-size: 16px;
+    line-height: 2;
+}
+
+.flowers {
+    font-size: 30px;
+    margin-top: 20px;
+}
+
+/* قلب‌های شناور */
 .hearts {
-    position: relative;
-    z-index: 2;
-}
-
-.hearts span {
     position: fixed;
-    bottom: -30px;
-    font-size: 20px;
+    inset: 0;
     pointer-events: none;
-    animation: float 7s linear infinite;
+    overflow: hidden;
+    z-index: 1;
 }
 
-@keyframes float {
-    to {
-        transform: translateY(-110vh) rotate(360deg);
+.heart {
+    position: absolute;
+    bottom: -40px;
+    font-size: 23px;
+    animation: floatHeart linear forwards;
+    opacity: 0.9;
+}
+
+@keyframes floatHeart {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    15% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(35deg);
         opacity: 0;
     }
 }
 
-@media(max-width: 500px) {
+footer {
+    color: #c59bb5;
+    margin-top: 65px;
+    font-size: 14px;
+    direction: ltr;
+    padding-bottom: 20px;
+}
+
+/* موبایل */
+@media (max-width: 600px) {
+    .container {
+        margin: 25px auto;
+        padding: 20px 10px;
+    }
+
     h1 {
-        font-size: 24px;
+        font-size: 25px;
+    }
+
+    .subtitle {
+        font-size: 15px;
     }
 
     .message {
@@ -208,13 +262,10 @@ footer {
     }
 
     .message h2 {
-        font-size: 18px;
+        font-size: 20px;
     }
-}
 
-/* رعایت تنظیم کاهش حرکت در دستگاه کاربر */
-@media (prefers-reduced-motion: reduce) {
-    .hearts span {
-        animation-duration: 14s;
+    .message p {
+        font-size: 14px;
     }
 }

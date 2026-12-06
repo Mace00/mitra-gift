@@ -1,17 +1,17 @@
+
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#ffe0ec">
     <title>Mitra's Special Gift 🎁</title>
     <link rel="icon" href="./favicon.ico" type="image/x-icon">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- آسمان پرستاره؛ پشت تمام محتوای اصلی سایت -->
-    <canvas id="starry-sky" aria-hidden="true"></canvas>
+    <!-- آسمان پرستاره -->
+    <canvas id="starCanvas"></canvas>
 
     <div class="hearts" id="hearts"></div>
 
@@ -19,7 +19,9 @@
         <div class="flower">🌷</div>
 
         <h1>برای میترای عزیزمان</h1>
-        <p class="subtitle">یک سورپرایز کوچک برای یک آدم دوست‌داشتنی ❤️</p>
+        <p class="subtitle">
+            یک سورپرایز کوچک برای یک آدم دوست‌داشتنی ❤️
+        </p>
 
         <div class="gift-area">
             <div class="gift" id="gift" onclick="openGift()">
@@ -29,11 +31,13 @@
                 </div>
                 <div class="bow">🎀</div>
             </div>
+
             <p id="hint">برای باز کردن هدیه کلیک کن!</p>
         </div>
 
         <section class="message" id="message">
             <div class="big-heart">💖</div>
+
             <h2>🌷 برای آبجی میترای عزیزم 🌷</h2>
 
             <p>
