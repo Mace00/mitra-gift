@@ -10,12 +10,20 @@ body {
     overflow-x: hidden;
     font-family: Tahoma, sans-serif;
     color: #fff;
+
     background:
-        radial-gradient(ellipse at bottom, #172b50 0%, #080d1b 65%, #030610 100%);
+        radial-gradient(
+            ellipse at bottom,
+            #172b50 0%,
+            #080d1b 65%,
+            #030610 100%
+        );
+
     position: relative;
 }
 
-/* آسمان */
+/* Starry Sky Canvas */
+
 #starCanvas {
     position: fixed;
     inset: 0;
@@ -25,38 +33,53 @@ body {
     pointer-events: none;
 }
 
-/* محتوای اصلی */
+/* Main Container */
+
 .container {
     position: relative;
     z-index: 2;
+
     width: 90%;
     max-width: 650px;
+
     margin: 45px auto;
     padding: 30px 20px;
+
     text-align: center;
 }
+
+/* Flower */
 
 .flower {
     font-size: 65px;
     margin-bottom: 15px;
-    filter: drop-shadow(0 0 12px rgba(255, 150, 210, 0.6));
+
+    filter: drop-shadow(
+        0 0 12px rgba(255, 150, 210, 0.6)
+    );
 }
+
+/* Heading */
 
 h1 {
     font-size: 30px;
     color: #ff9acb;
     margin-bottom: 18px;
-    text-shadow: 0 0 15px rgba(255, 105, 180, 0.5);
+
+    text-shadow:
+        0 0 15px rgba(255, 105, 180, 0.5);
 }
 
 .subtitle {
     font-size: 17px;
     color: #f5d9ec;
+
     margin-bottom: 55px;
     line-height: 2;
 }
 
-/* جعبه هدیه */
+/* Gift */
+
 .gift-area {
     margin: 25px auto 55px;
 }
@@ -64,11 +87,17 @@ h1 {
 .gift {
     width: 200px;
     height: 190px;
+
     margin: auto;
     position: relative;
+
     cursor: pointer;
+
     transition: transform 0.3s ease;
-    filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.4));
+
+    filter: drop-shadow(
+        0 12px 18px rgba(0, 0, 0, 0.4)
+    );
 }
 
 .gift:hover {
@@ -77,44 +106,62 @@ h1 {
 
 .gift-box {
     position: absolute;
+
     width: 185px;
     height: 140px;
+
     bottom: 0;
     left: 7px;
+
     background: #e94d91;
     border-radius: 0 0 12px 12px;
+
     overflow: hidden;
 }
 
 .ribbon {
     position: absolute;
+
     width: 33px;
     height: 100%;
+
     background: #ffe0a6;
     left: 76px;
 }
 
 .gift-lid {
     position: absolute;
+
     width: 207px;
     height: 36px;
+
     left: -3px;
     top: 50px;
+
     background: #d93680;
     border-radius: 9px;
+
     z-index: 3;
+
     transform-origin: left bottom;
+
     transition: transform 0.9s ease;
 }
 
 .bow {
     position: absolute;
+
     top: -8px;
     left: 70px;
+
     z-index: 4;
+
     font-size: 58px;
+
     transition: transform 0.9s ease;
 }
+
+/* Gift Opening Animation */
 
 .gift.open .gift-lid {
     transform: translate(-45px, -85px) rotate(-35deg);
@@ -130,17 +177,26 @@ h1 {
     color: #f7d8e9;
 }
 
-/* پیام هدیه */
+/* Message */
+
 .message {
     display: none;
+
     margin: 35px auto;
     padding: 30px 25px;
+
     max-width: 600px;
+
     background: rgba(255, 255, 255, 0.09);
+
     border: 1px solid rgba(255, 175, 215, 0.55);
     border-radius: 22px;
-    box-shadow: 0 0 30px rgba(255, 100, 180, 0.15);
+
+    box-shadow:
+        0 0 30px rgba(255, 100, 180, 0.15);
+
     backdrop-filter: blur(9px);
+
     animation: messageAppear 1s ease;
 }
 
@@ -153,22 +209,33 @@ h1 {
         opacity: 0;
         transform: translateY(25px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
+/* Big Heart */
+
 .big-heart {
     font-size: 55px;
     margin-bottom: 15px;
+
     animation: heartbeat 1.5s infinite;
 }
 
 @keyframes heartbeat {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.15); }
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.15);
+    }
 }
+
+/* Message Text */
 
 .message h2 {
     color: #ff9acb;
@@ -188,34 +255,46 @@ h1 {
     font-weight: bold;
 }
 
+/* Signature */
+
 .signature {
     margin-top: 25px;
     padding: 15px;
+
     border-radius: 12px;
+
     background: rgba(255, 120, 185, 0.15);
+
     color: #ffc1df;
     font-size: 16px;
     line-height: 2;
 }
+
+/* Flowers */
 
 .flowers {
     font-size: 30px;
     margin-top: 20px;
 }
 
-/* قلب‌های شناور */
+/* Floating Hearts */
+
 .hearts {
     position: fixed;
     inset: 0;
+
     pointer-events: none;
     overflow: hidden;
+
     z-index: 1;
 }
 
 .heart {
     position: absolute;
     bottom: -40px;
+
     font-size: 23px;
+
     animation: floatHeart linear forwards;
     opacity: 0.9;
 }
@@ -225,25 +304,34 @@ h1 {
         transform: translateY(0) rotate(0deg);
         opacity: 0;
     }
+
     15% {
         opacity: 1;
     }
+
     100% {
         transform: translateY(-110vh) rotate(35deg);
         opacity: 0;
     }
 }
 
+/* Footer */
+
 footer {
     color: #c59bb5;
+
     margin-top: 65px;
+
     font-size: 14px;
     direction: ltr;
+
     padding-bottom: 20px;
 }
 
-/* موبایل */
+/* Mobile Responsive */
+
 @media (max-width: 600px) {
+
     .container {
         margin: 25px auto;
         padding: 20px 10px;
